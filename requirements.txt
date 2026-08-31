@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+SQLAlchemy
+pydantic
+pydantic-settings
+python-jose[cryptography]
+passlib[bcrypt]
+bcrypt
+argon2-cffi
+python-multipart
+python-dateutil
+email-validator
+alembic
+psycopg2-binary
+pytest
+httpx
