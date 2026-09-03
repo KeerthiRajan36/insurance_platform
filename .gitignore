@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+insurance.db
+uploads/*
+!uploads/.gitkeep
+.pytest_cache/
+*.egg-info/
+venv/
+.venv/

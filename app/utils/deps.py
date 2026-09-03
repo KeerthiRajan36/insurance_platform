@@ -1,5 +1,5 @@
 from fastapi import Depends
-from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from fastapi.security import OAuth2PasswordBearer
 from jose import JWTError
 from sqlalchemy.orm import Session
 
@@ -9,13 +9,11 @@ from app.models.user import User, UserRole
 from app.utils.exceptions import ForbiddenException, UnauthorizedException
 from app.utils.security import decode_token
 
-oauth2_scheme = HTTPBearer()
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl=f"{settings.API_V1_PREFIX}/auth/login", auto_error=True)
 
 
-def get_current_user(credential: HTTPAuthorizationCredentials = Depends(oauth2_scheme), db: Session = Depends(get_db)) -> User:
-
+def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(get_db)) -> User:
     try:
-        token = credential.credentials
         payload = decode_token(token)
         if payload.get("type") != "access":
             raise UnauthorizedException("Invalid token type - use an access token")

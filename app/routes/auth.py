@@ -43,3 +43,12 @@ def change_password(data: ChangePasswordRequest, db: Session = Depends(get_db), 
     auth_service.change_password(db, current_user, data)
     return {"detail": "Password updated successfully"}
 
+
+@router.put("/users/{user_id}/activate", response_model=UserOut)
+def activate_user(user_id: int, db: Session = Depends(get_db), current_user=Depends(require_roles(UserRole.SUPER_ADMIN))):
+    return auth_service.set_active_status(db, user_id, True)
+
+
+@router.put("/users/{user_id}/deactivate", response_model=UserOut)
+def deactivate_user(user_id: int, db: Session = Depends(get_db), current_user=Depends(require_roles(UserRole.SUPER_ADMIN))):
+    return auth_service.set_active_status(db, user_id, False)

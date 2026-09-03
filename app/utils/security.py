@@ -7,7 +7,7 @@ from passlib.context import CryptContext
 
 from app.config import settings
 
-pwd_context = CryptContext(schemes=["argon2"], deprecated="auto")
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 
 def hash_password(password: str) -> str:
@@ -35,5 +35,5 @@ def create_refresh_token(subject: int) -> str:
 
 
 def decode_token(token: str) -> dict:
-
+    # Raises jose.JWTError on invalid/expired token - caller handles it.
     return jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])

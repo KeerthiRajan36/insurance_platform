@@ -10,7 +10,6 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
 
-
     DATABASE_URL: str = "sqlite:///./insurance.db"
 
     UPLOAD_DIR: str = "./uploads"
